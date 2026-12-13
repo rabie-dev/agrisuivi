@@ -1,0 +1,10 @@
+# Dépendances pour lancer les tests et les mesures de charge depuis votre machine
+fastapi==0.115.6
+uvicorn==0.34.0
+httpx==0.28.1
+pika==1.3.2
+psycopg2-binary==2.9.10
+prometheus-client==0.21.1
+pytest==9.2.0
+locust==2.48.0
+matplotlib==3.11.2

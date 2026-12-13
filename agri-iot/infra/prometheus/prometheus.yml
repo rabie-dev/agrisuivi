@@ -1,0 +1,23 @@
+# Prometheus interroge (« scrape ») chaque service toutes les 5 s sur /metrics
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: simulateur
+    static_configs: [{ targets: ["simulateur:8000"] }]
+  - job_name: stockage
+    metrics_path: /metrics/
+    static_configs: [{ targets: ["stockage:8000"] }]
+  - job_name: alertes
+    metrics_path: /metrics/
+    static_configs: [{ targets: ["alertes:8000"] }]
+  - job_name: comptes
+    metrics_path: /metrics/
+    static_configs: [{ targets: ["comptes:8000"] }]
+  - job_name: gateway
+    metrics_path: /metrics/
+    static_configs: [{ targets: ["gateway:8000"] }]
+  - job_name: rabbitmq
+    # métriques détaillées par file (messages en attente, débit...)
+    metrics_path: /metrics/per-object
+    static_configs: [{ targets: ["rabbitmq:15692"] }]
